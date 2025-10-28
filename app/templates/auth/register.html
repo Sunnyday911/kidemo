@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 flex items-center justify-center min-h-screen" >
+        <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-lg shadow-md">
+            <p class="text-center font-semibold text-3x1">
+                Create Account
+            </p>
+            <form method="POST" action="{{ url_for('main.register') }}" class="space-y-4" novalidate>
+                {{ form.hidden_tag() }}
+                <div>
+                    {{ form.username.label(class="text-sm font-semibold text-gray-600") }}
+                    {{ form.username(class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500", placeholder="Your Username") }}
+                </div>
+
+                <div>
+                    {{ form.password.label(class="text-sm font-semibold text-gray-600") }}
+                    {{ form.password(class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500", placeholder="Your Password") }}
+                </div>
+                
+                <div>
+                    {{ form.password2.label(class="text-sm font-semibold text-gray-600") }}
+                    {{ form.password2(class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500", placeholder="Your Password") }}
+                </div>
+
+                <div>
+                    {{ form.register(class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700") }}
+                </div>
+            </form>
+
+        </div>
+    </body>
+</html>

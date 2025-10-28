@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-6 py-4">
+            <a href="{{ url_for('main.dashboard') }}" class="text-xl font-bold text-gray-800">Secure Exchange</a>
+            <a href="{{ url_for('main.logout') }}" class="text-gray-600 hover:text-indigo-600 ml-4">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">Symmetric Cryptography Performance</h1>
+            <p class="text-gray-600 mb-8">Comparison of average time and size for AES, DES, and RC4 based on past user activities.</p>
+
+            <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-indigo-600 text-white">
+                        <tr>
+                            <th rowspan="2" class="px-6 py-3 text-left font-medium uppercase tracking-wider">Algorithm</th>
+                            <th colspan="2" class="px-6 py-3 text-center font-medium uppercase tracking-wider border-l border-indigo-700">Encryption</th>
+                            <th colspan="2" class="px-6 py-3 text-center font-medium uppercase tracking-wider border-l border-indigo-700">Decryption</th>
+                        </tr>
+                        <tr>
+                            <th class="px-6 py-3 text-center text-xs font-medium uppercase border-l border-indigo-700">Avg. Time (s)</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium uppercase">Avg. Cipher Size (Bytes)</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium uppercase border-l border-indigo-700">Avg. Time (s)</th>
+                            <th class="px-6 py-3 text-center text-xs font-medium uppercase">Data Size (Bytes)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for algo, data in results.items() %}
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap font-semibold text-gray-900">{{ algo }}</td>
+                            
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm border-l border-gray-200">
+                                {{ "%.6f"|format(data.encrypt_time|default(0.0)) }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                                {{ data.encrypt_size|default('N/A') }}
+                            </td>
+                            
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm border-l border-gray-200">
+                                {{ "%.6f"|format(data.decrypt_time|default(0.0)) }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                                {{ data.decrypt_size|default('N/A') }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="mt-8 text-sm text-gray-500">Note: Performance times are highly dependent on the host machine's hardware and current load.</p>
+        </div>
+    </main>
+
+</body>
+</html>
